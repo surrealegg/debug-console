@@ -33,7 +33,13 @@ const onCommand = (handler: CommandHandler, args: string[]) => {
         return;
     }
 
-    $gameVariables.setValue(variable, args[2]);
+    try {
+        let val = Number(args[2]);
+        if (isNaN(val)) throw new Error("Not a number");
+        $gameVariables.setValue(variable, val);
+    } catch (e) {
+        $gameVariables.setValue(variable, args[2]);
+    }
     handler.log(
         `"${args[1]}" is set to ${$gameVariables.value(variable)}`,
     );
